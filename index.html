@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>📡 키워드 순위·경쟁사 모니터링</title>
+<title>📡 SA 통합 관리</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap">
 <style>
@@ -16,7 +16,7 @@ h1{font-size:28px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.4px}
 .kpis{display:flex;gap:30px}.kpi{background:none;border:0;color:#fff;text-align:center;cursor:pointer;padding:4px}
 .kpi span{display:block;color:rgba(255,255,255,.7)}.kpi b{display:block;font-size:28px;line-height:1.3}.kpi small{font-size:11px;color:rgba(255,255,255,.65)}
 .kpi:hover span{color:#fff}
-main{padding:18px 24px 24px;display:grid;gap:14px}
+main{padding:18px 24px 24px;display:grid;gap:14px;align-content:start}
 .card{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(20,30,60,.05)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px}
 h2{font-size:14px;margin:0;font-weight:700}.ch{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}.sp{flex:1}
@@ -45,24 +45,32 @@ textarea{width:100%;height:150px;border:0;border-radius:10px;background:#f1f3f6;
 .drop{border:1.5px dashed #b9c2d6;border-radius:12px;padding:18px;text-align:center;cursor:pointer;margin:10px 0}.drop.over{background:var(--lb)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1c1d21;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:20;font-size:12px}
 svg text{font-size:10px;fill:#737985}
+.body{display:grid;grid-template-columns:196px minmax(0,1fr)}
+nav{padding:18px 0 24px 16px}nav h3{font-size:10px;color:var(--sub);margin:16px 12px 6px;font-weight:700}nav h3:first-child{margin-top:4px}
+.mi{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:34px;padding:6px 12px;border:0;border-radius:10px;background:none;color:#3b414d;font-size:12px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer}.mi:hover{background:#e2e6ee}.mi.on{background:var(--blue);color:#fff}.mi small{font-size:10px;opacity:.7;font-weight:500}
+[data-v][hidden]{display:none!important}.live{display:inline-block;border-radius:12px;padding:4px 11px;background:var(--gbg);color:var(--grn);font-weight:700}.live.off{background:#eef0f4;color:var(--sub)}
+.lk{display:grid;grid-template-columns:200px minmax(0,1fr) 32px;gap:8px;margin-bottom:8px}
+@media(max-width:820px){.body{grid-template-columns:1fr}nav{padding:12px 16px 0}}
 @media(max-width:1000px){.two{grid-template-columns:1fr}.kpis{gap:16px;flex-wrap:wrap}}
 </style></head><body>
-<div class="shell"><header class="hd"><div class="hdt"><span>퍼포먼스팀 / 파워링크 / 순위 기록</span><span><button class="btn" id="bk">기록 백업</button> <button class="btn" id="rsb">백업 불러오기</button><input type="file" id="rsf" accept=".json" hidden></span></div>
-<div class="hdm"><div><h1>키워드 순위·경쟁사 모니터링</h1><p id="sub"></p></div><div class="kpis" id="kpis"></div></div></header>
-<main>
-<section class="two"><div class="card"><div class="ch"><h2>순위 확인</h2><span class="sp"></span><button class="btn" id="addL">+ 키워드 목록 추가</button></div>
+<div class="shell"><header class="hd"><div class="hdt"><span>퍼포먼스팀 / SA 통합 관리</span><span><button class="btn" id="bk">기록 백업</button> <button class="btn" id="rsb">백업 불러오기</button><input type="file" id="rsf" accept=".json" hidden></span></div>
+<div class="hdm"><div><h1 id="h1">주요 키워드 순위</h1><p id="sub"></p></div><div class="kpis" id="kpis"></div></div></header>
+<div class="body"><nav id="nav" aria-label="SA 메뉴"></nav><main>
+<section class="two" data-v="rank"><div class="card"><div class="ch"><h2>순위 확인</h2><span class="sp"></span><button class="btn" id="addL">+ 키워드 목록 추가</button></div>
 <div class="row"><span class="lab">목록</span><span id="lists" class="row" style="margin:0"></span></div>
 <div class="row"><span class="lab">간격</span><select id="gap"><option value="4">4초</option><option value="5" selected>5초</option><option value="7">7초</option><option value="10">10초</option></select>
 <span class="sp"></span><button class="btn pri" id="go">▶ 순위 확인</button><button class="btn" id="ps" disabled>일시정지</button><button class="btn" id="rt">↻ 실패 재시도</button></div>
-<div class="row"><span class="lab">자동</span><select id="iv"><option value="10" selected>10분마다</option><option value="20">20분마다</option><option value="30">30분마다</option><option value="60">60분마다</option></select><span class="mut" id="nx"></span><span class="sp"></span><button class="btn pri" id="au">⏱ 자동 반복 시작</button></div>
+<div class="row"><span class="lab">자동</span><select id="iv"><option value="10" selected>10분마다</option><option value="20">20분마다</option><option value="30">30분마다</option><option value="60">60분마다</option></select><span class="live off" id="nx">자동 반복 꺼짐</span><span class="sp"></span><button class="btn pri" id="au">⏱ 자동 반복 시작</button></div>
 <div class="row" style="justify-content:space-between;margin:14px 0 6px"><b id="pt">대기</b><span class="mut" id="eta"></span></div><div class="bar"><i id="pb"></i></div>
 <div class="row mut" id="msg" style="margin:8px 0 0;min-height:17px"></div></div>
 <div class="card"><div class="ch" style="margin-bottom:8px"><h2>현재 조회 화면</h2><span class="mut" id="vk"></span></div><iframe id="fr" title="네이버 모바일 광고 결과"></iframe></div></section>
-<section class="card"><div class="ch" style="margin:0"><h2>기록 보기</h2><select id="ra"></select><span class="mut">비교</span><select id="rb"></select><span class="sp"></span><button class="btn del" id="rd">이 회차 삭제</button></div></section>
-<section class="two"><div class="card"><div class="ch"><h2>회차별 YK 5위 안 노출률</h2></div><div id="tr"></div></div>
+<section class="card" data-v="rank comp"><div class="ch" style="margin:0"><h2>기록 보기</h2><select id="ra"></select><span class="mut">비교</span><select id="rb"></select><span class="sp"></span><button class="btn del" id="rd">이 회차 삭제</button></div></section>
+<section class="two" data-v="rank"><div class="card"><div class="ch"><h2>회차별 YK 5위 안 노출률</h2></div><div id="tr"></div></div>
 <div class="card"><div class="ch"><h2>경쟁사 노출 순위</h2><span class="sp"></span><button class="chip" id="rvc" style="display:none">선택 해제</button></div><div id="rvs" style="max-height:250px;overflow:auto"></div></div></section>
-<section class="card"><div class="ch"><h2>키워드별 순위</h2><span id="jf" class="row" style="margin:0"></span><span class="sp"></span><input type="text" id="q" placeholder="검색"><button class="btn xl" id="xl">엑셀 다운로드</button></div><div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></section>
-</main></div>
+<section class="card" data-v="comp"><div class="ch"><h2>경쟁사별 노출 현황</h2><span class="mut">5위 안 기준</span><span class="sp"></span><input type="text" id="cq" placeholder="검색"></div><div class="tw"><table><thead id="cth"></thead><tbody id="ctb"></tbody></table></div></section>
+<section class="card" data-v="hist"><div class="ch"><h2>확인 기록</h2></div><div class="tw"><table><thead id="hth"></thead><tbody id="htb"></tbody></table></div></section>
+<section class="card" data-v="rank"><div class="ch"><h2>키워드별 순위</h2><span id="jf" class="row" style="margin:0"></span><span class="sp"></span><input type="text" id="q" placeholder="검색"><button class="btn xl" id="xl">엑셀 다운로드</button></div><div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></section>
+</main></div></div>
 <div class="ov" id="ov"><div class="md"><div class="mh"><h2 id="mt"></h2><span class="sp"></span><span id="ma"></span><button class="x" id="mx" aria-label="닫기">✕</button></div><div id="mb"></div></div></div><div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 
@@ -90,6 +98,11 @@ const inn=r=>st(r)==='노출';const nm=t=>t.name||t.url||'(이름 없음)';
 let WK=null,wid=0;const WF={};try{WK=new Worker(URL.createObjectURL(new Blob(["const T={};onmessage=e=>{const[i,m]=e.data;if(m<0){clearTimeout(T[i]);delete T[i]}else T[i]=setTimeout(()=>{delete T[i];postMessage(i)},m)}"],{type:'text/javascript'})));WK.onmessage=e=>{const f=WF[e.data];delete WF[e.data];if(f)f()}}catch(e){WK=null}
 const later=(f,ms)=>{if(!WK)return setTimeout(f,ms);const i=++wid;WF[i]=f;WK.postMessage([i,ms]);return i},cancel=i=>{if(!i)return;if(!WK)return clearTimeout(i);delete WF[i];WK.postMessage([i,-1])};
 /* ---- 조회 ---- */
+let AL='main2',unlock=null,other=false;const BC=window.BroadcastChannel?new BroadcastChannel('yk-sa'):null;
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const keep=()=>ls('yk-sa-auto',auto?{l:AL,n:nextAt,iv:$('iv').value,gap:$('gap').value}:0);
+const lock=()=>new Promise(a=>{if(!navigator.locks)return a(true);navigator.locks.request('yk-sa-auto',{ifAvailable:true},k=>{if(!k){a(false);return}return new Promise(r=>{unlock=r;a(true)})})});
+async function autoOn(l,n){if(!await lock()){other=true;wait();return toast('다른 탭에서 이미 자동 반복 중입니다')}other=false;auto=true;AL=l;nextAt=n;if(n>Date.now()){keep();cancel(at1);at1=later(autoRun,n-Date.now())}else autoRun();autoUi()}
 let auto=false,nextAt=0,at1=0,tick=0,streak=0;const busy=()=>on||Q.length||auto;
 let Q=[],cur=null,run=null,on=false,win=false,tm,tot=0,done=0,t0=0;
 const url=k=>'https://m.ad.search.naver.com/search.naver?where=m_expd&query='+encodeURIComponent(k);
@@ -99,26 +112,26 @@ function step(){cancel(tm);if(!on)return;if(!Q.length)return halt(true);cur=Q.sh
  tm=later(async()=>{streak++;await rec({fail:1,top:[],total:0});if(auto&&streak>=5)return autoOff('네이버 응답 없음 5회 연속 · 자동 반복 중지');step()},15000)}
 addEventListener('message',async e=>{const m=e.data;if(!m||m.type!=='yk-rank'||!on||!cur||!/^https?:\/\/m\.ad\.search\.naver\.com$/.test(e.origin)||norm(m.keyword)!==norm(cur))return;cancel(tm);streak=0;
  await rec({top:(m.top||[]).slice(0,15).map(t=>({name:String(t.name||''),url:String(t.url||'')})),total:+m.total||0});if(!on)return;if(!Q.length)return halt(true);tm=later(step,+$('gap').value*1000)});
-async function begin(q,r,w){if(on)return toast('이미 조회 중입니다');if(!q.length)return toast('확인할 키워드가 없습니다');
- if(!r){r={id:'r'+Date.now(),list:LID,at:Date.now(),n:q.length};await put('runs',r);RUNS.push(r);const o=runsOf();A=r.id;B=o[1]?o[1].id:null}
- run=r;A=r.id;Q=q.slice();win=!!w;on=true;tot=q.length;done=0;t0=Date.now();ui();runSel();draw();prog();step()}
+async function begin(q,r,w,lid=LID){if(on)return toast('이미 조회 중입니다');if(!q.length)return toast('확인할 키워드가 없습니다');
+ if(!r){const p=runsOf()[0],fo=lid===LID&&(!A||!p||A===p.id);r={id:'r'+Date.now(),list:lid,at:Date.now(),n:q.length};await put('runs',r);RUNS.push(r);if(fo){const o=runsOf();A=r.id;B=o[1]?o[1].id:null}}
+ run=r;Q=q.slice();win=!!w;on=true;tot=q.length;done=0;t0=Date.now();ui();runSel();draw();prog();step()}
 function ui(){$('go').disabled=on;$('ps').disabled=!on;$('rt').disabled=on;$('go').textContent=!on&&Q.length?'▶ 이어서':'▶ 순위 확인'}
 function halt(end){on=false;cancel(tm);if(!end&&cur)Q.unshift(cur);cur=null;if(end)Q=[];ui();prog();const f=run?[...recMap(run.id).values()].filter(r=>r.fail).length:0;
- $('msg').textContent=end?'확인 완료 · 기록 저장됨'+(f?` · 실패 ${f}개 (순위 표시 스크립트가 켜져 있는지 확인)`:''):'일시정지 · 여기까지 저장됨';if(end&&auto)plan()}
-function plan(){const L=rows(),b=L.filter(o=>o.h.t==='재노출').length,d=L.filter(o=>o.h.t==='이탈').length;if(B)$('msg').textContent+=` · 직전 대비 재노출 ${b}개, 이탈 ${d}개`;nextAt=Math.max(nextAt,Date.now()+60000);cancel(at1);at1=later(autoRun,nextAt-Date.now());wait()}
-function wait(){cancel(tick);if(!auto){$('nx').textContent='';return}const s=Math.max(0,Math.round((nextAt-Date.now())/1000));$('nx').textContent=on?'자동 반복 중':'다음 확인까지 '+Math.floor(s/60)+'분 '+String(s%60).padStart(2,'0')+'초';tick=later(wait,1000)}
-function autoRun(){if(!auto)return;if(on){at1=later(autoRun,10000);return}nextAt=Date.now()+$('iv').value*60000;streak=0;begin(list().kws.map(k=>k.k))}
-function autoUi(){const b=$('au');b.textContent=auto?'■ 자동 중지':'⏱ 자동 반복 시작';b.className='btn '+(auto?'del':'pri');document.title=(auto?'● 자동 확인 중 · ':'')+'키워드 순위·경쟁사 모니터링';wait()}
-function autoOff(m){auto=false;cancel(at1);Q=[];if(on)halt(true);ui();autoUi();$('msg').textContent=m||'자동 반복 중지 · 여기까지 저장됨'}
-$('au').onclick=()=>{if(auto)return autoOff();if(on||Q.length)return toast('진행 중인 조회를 먼저 끝내 주세요');auto=true;autoRun();autoUi()};
+ $('msg').textContent=end?'확인 완료 · 기록 저장됨'+(f?` · 실패 ${f}개 (순위 표시 스크립트가 켜져 있는지 확인)`:''):'일시정지 · 여기까지 저장됨';if(end&&auto)plan();if(BC)BC.postMessage(1)}
+function plan(){const L=run&&run.list===LID&&run.id===A?rows():[],b=L.filter(o=>o.h.t==='재노출').length,d=L.filter(o=>o.h.t==='이탈').length;if(B&&L.length)$('msg').textContent+=` · 직전 대비 재노출 ${b}개, 이탈 ${d}개`;nextAt=Math.max(nextAt,Date.now()+60000);cancel(at1);at1=later(autoRun,nextAt-Date.now());wait()}
+function wait(){cancel(tick);$('nx').className='live'+(auto?'':' off');if(!auto){$('nx').textContent=other?'다른 탭에서 자동 반복 중':'자동 반복 꺼짐';return}const s=Math.max(0,Math.round((nextAt-Date.now())/1000));const al=LISTS.find(l=>l.id===AL);$('nx').textContent=(al?al.name+' · ':'')+(on?'지금 확인 중':'대기 중 · '+dt(nextAt).split(' ')[1]+' 시작, ')+(on?'':Math.floor(s/60)+'분 '+String(s%60).padStart(2,'0')+'초 뒤');tick=later(wait,1000)}
+function autoRun(){if(!auto)return;const al=LISTS.find(l=>l.id===AL);if(!al)return autoOff('목록이 없어 자동 반복 중지');if(on){at1=later(autoRun,10000);return}nextAt=Date.now()+$('iv').value*60000;streak=0;keep();begin(al.kws.map(k=>k.k),null,false,AL)}
+function autoUi(){const b=$('au');b.textContent=auto?'■ 자동 중지':'⏱ 자동 반복 시작';b.className='btn '+(auto?'del':'pri');document.title=(auto?'● 자동 확인 중 · ':'')+'SA 통합 관리';wait()}
+function autoOff(m){auto=false;keep();if(unlock){unlock();unlock=null}cancel(at1);Q=[];if(on)halt(true);ui();autoUi();$('msg').textContent=m||'자동 반복 중지 · 여기까지 저장됨'}
+$('au').onclick=()=>{if(auto)return autoOff();if(on||Q.length)return toast('진행 중인 조회를 먼저 끝내 주세요');autoOn(LID,0)};
 $('go').onclick=()=>{if(Q.length&&run){on=true;ui();t0=Date.now()-done*(+$('gap').value+3)*1000;step()}else begin(list().kws.map(k=>k.k))};
 $('ps').onclick=()=>{if(auto)autoOff();else halt(false)};
 $('rt').onclick=()=>{const r=RUNS.find(x=>x.id===A);if(!r)return toast('기록이 없습니다');begin([...recMap(A).values()].filter(x=>x.fail).map(x=>x.k),r,true)};
 function prog(){$('pb').style.width=(tot?done/tot*100:0)+'%';$('pt').textContent=tot?`${done} / ${tot}개`:'대기';const s=on&&done?(Date.now()-t0)/done*(tot-done)/1000:0;$('eta').textContent=s?'남은 시간 약 '+Math.ceil(s/60)+'분':''}
 /* ---- 화면 ---- */
 function lists(){$('lists').innerHTML=LISTS.map(l=>`<button class="chip${l.id===LID?' on':''}" data-l="${esc(l.id)}">${esc(l.name)} ${l.kws.length}</button>`).join('')+(LID!=='main2'&&LID!=='brand'?'<button class="btn del" id="dl" style="height:28px">목록 삭제</button>':'');
- $('lists').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(busy())return toast('진행 중인 조회나 자동 반복을 먼저 멈춰 주세요');LID=b.dataset.l;pick();lists()});
- if($('dl'))$('dl').onclick=()=>busy()?toast('진행 중인 조회를 먼저 멈춰 주세요'):ask('이 목록과 순위 기록을 모두 지울까요?',async()=>{for(const r of runsOf())await delRun(r.id);await rq(DB.transaction('lists','readwrite').objectStore('lists').delete(LID));LISTS=LISTS.filter(l=>l.id!==LID);LID='main2';pick();lists()})}
+ $('lists').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{go(b.dataset.l,'rank')});
+ if($('dl'))$('dl').onclick=()=>busy()?toast('진행 중인 조회를 먼저 멈춰 주세요'):ask('이 목록과 순위 기록을 모두 지울까요?',async()=>{for(const r of runsOf())await delRun(r.id);await rq(DB.transaction('lists','readwrite').objectStore('lists').delete(LID));LISTS=LISTS.filter(l=>l.id!==LID);LID='main2';pick();lists();nav()})}
 function pick(){const o=runsOf();A=o[0]?o[0].id:null;B=o[1]?o[1].id:null;RV='';JF='전체';runSel();draw()}
 function runSel(){const o=runsOf(),op=(r,s)=>`<option value="${r.id}"${r.id===s?' selected':''}>${dt(r.at,1)} · ${r.n}개</option>`;$('ra').innerHTML=o.map(r=>op(r,A)).join('')||'<option value="">기록 없음</option>';$('rb').innerHTML='<option value="">비교 안 함</option>'+o.filter(r=>r.id!==A).map(r=>op(r,B)).join('');$('rd').disabled=!o.length}
 $('ra').onchange=e=>{A=e.target.value;const o=runsOf(),i=o.findIndex(r=>r.id===A);B=o[i+1]?o[i+1].id:null;runSel();draw()};$('rb').onchange=e=>{B=e.target.value||null;draw()};
@@ -148,7 +161,7 @@ function draw(){const L=rows(),ck=L.filter(o=>o.r&&!o.r.fail),cnt=j=>L.filter(o=
  $('th').innerHTML='<tr>'+C().map(c=>`<th class="${c[2]?'l ':''}${SK===c[1]?'s':''}" data-k="${c[1]}">${c[0]}${SK===c[1]?(SD>0?' ↑':' ↓'):''}</th>`).join('')+'</tr>';
  $('th').querySelectorAll('th').forEach(h=>h.onclick=()=>{let k=h.dataset.k;if(/^\d$/.test(k))k=+k;if(SK===k)SD=-SD;else{SK=k;SD=k==='b'||k==='s'?-1:1}draw()});
  const F=sorted(filt(L));$('tb').innerHTML=F.map(o=>`<tr data-k="${esc(o.k)}"><td class="l">${esc(o.k)}</td>${['b','s'].map(x=>C().some(c=>c[1]===x)?`<td>${num(o[x]||'')}</td>`:'').join('')}<td>${rk(o.r,o.y)}</td><td class="mut">${rk(o.p,o.py)}</td><td>${o.h.t?`<span class="pl ${o.h.c}">${o.h.t}</span>`:''}</td>`+[0,1,2,3,4].map(i=>{const t=o.t[i];return`<td class="ad${t&&ykAd(t)?' yk':''}" title="${t?esc(t.url):''}">${t?esc(nm(t)):''}</td>`}).join('')+`<td><span class="pl ${cls(o.j)}">${o.j}</span></td></tr>`).join('')||'<tr><td colspan="12" class="mut">해당 키워드 없음</td></tr>';
- $('tb').querySelectorAll('tr[data-k]').forEach(r=>r.onclick=()=>detail(r.dataset.k));trend()}
+ $('tb').querySelectorAll('tr[data-k]').forEach(r=>r.onclick=()=>detail(r.dataset.k));trend();if(V==='comp')compView();if(V==='hist')histView()}
 function line(P,y,yl,f){const W=760,H=200,x=i=>P.length<2?W/2:46+i*(W-76)/(P.length-1),ev=Math.ceil(P.length/8);return`<svg viewBox="0 0 ${W} ${H+26}" style="width:100%;display:block">${yl.map(v=>`<line x1="40" x2="${W-10}" y1="${y(v[0])}" y2="${y(v[0])}" stroke="#eceff4"/><text x="34" y="${y(v[0])+3}" text-anchor="end">${v[1]}</text>`).join('')}<polyline fill="none" stroke="#2453E0" stroke-width="2" points="${P.map((p,i)=>x(i)+','+y(p.v)).join(' ')}"/>${P.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.v)}" r="${P.length>30?2.5:4}" fill="#2453E0"><title>${esc(f(p))}</title></circle>${(P.length-1-i)%ev===0?`<text x="${x(i)}" y="${y(p.v)-9}" text-anchor="middle" style="fill:#1c1d21;font-weight:700">${p.l}</text><text x="${x(i)}" y="${H+18}" text-anchor="middle">${dt(p.at)}</text>`:''}`).join('')}</svg>`}
 function trend(){const P=runsOf().slice(0,72).reverse().map(r=>{const v=[...recMap(r.id).values()].filter(x=>!x.fail),n=v.filter(inn).length;return v.length?{at:r.at,v:n/v.length*100,l:Math.round(n/v.length*100)+'%',n,t:v.length}:null}).filter(Boolean);
  $('tr').innerHTML=P.length?line(P,v=>190-v/100*165,[[0,'0%'],[50,'50%'],[100,'100%']],p=>`${dt(p.at)} · ${p.n} / ${p.t}개 노출`):'<p class="mut">순위를 확인하면 회차마다 점이 하나씩 쌓입니다.</p>'}
@@ -159,6 +172,29 @@ function detail(k){const H=RECS.filter(r=>r.k===k).sort((a,b)=>a.at-b.at),G=H.fi
  modal(k,(P.length?line(P,v=>24+(v-1)*11,[[1,'1위'],[5,'5위'],[10,'10위'],[16,'없음']],p=>dt(p.at)+' · '+p.l):'<p class="mut">저장된 기록이 없습니다.</p>')+`<table><thead><tr><th>확인 시각</th><th>YK 순위</th>${[1,2,3,4,5].map(i=>`<th>${i}위</th>`).join('')}<th>6~15위</th></tr></thead><tbody>${H.slice().reverse().map(r=>`<tr style="cursor:default"><td>${dt(r.at,1)}</td><td>${r.fail?'실패':rk(r,yr(r))}</td>${[0,1,2,3,4].map(i=>`<td class="ad${r.top[i]&&ykAd(r.top[i])?' yk':''}">${r.top[i]?esc(nm(r.top[i])):''}</td>`).join('')}<td class="ad">${esc(r.top.slice(5).map((t,i)=>(i+6)+'위 '+nm(t)).join(' · '))}</td></tr>`).join('')}</tbody></table>`,`<button class="btn" id="one">↻ 이 키워드만 다시 확인</button> <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="${url(k)}">네이버에서 보기</a>`);
  $('one').onclick=()=>{if(Q.length)return toast('진행 중인 조회를 먼저 끝내 주세요');close();begin([k],RUNS.find(r=>r.id===A)||null)}}
 $('q').oninput=draw;$('rvc').onclick=()=>{RV='';draw()};
+/* ---- 메뉴 ---- */
+let V='rank',CK='n',CD=-1;const links=()=>(ls('yk-sa-links')||[]).filter(x=>/^https:\/\//.test(x.u));
+function go(l,v){const c=l!==LID;LID=l;V=v;if(c)pick();else draw();lists();nav();scrollTo(0,0)}
+function nav(){const m=(id,v,t,s)=>`<button class="mi${V===v&&(v!=='rank'||LID===id)?' on':''}" data-l="${esc(id)}" data-g="${v}"><span>${esc(t)}</span><small>${s}</small></button>`,br=LISTS.some(l=>l.id==='brand'),L=links();
+ $('nav').innerHTML='<h3>순위 모니터링</h3>'+LISTS.map(l=>m(l.id,'rank',l.name,l.kws.length)).join('')+m(LID,'comp','경쟁사 현황','')+m(LID,'hist','확인 기록','')+'<h3>SA 업무 페이지</h3>'+L.map(x=>`<a class="mi" href="${esc(x.u)}" target="_blank" rel="noopener"><span>${esc(x.t)}</span><small>↗</small></a>`).join('')+'<button class="mi" id="ed"><span class="mut">+ 메뉴 편집</span></button>';
+ $('nav').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(b.dataset.l,b.dataset.g));$('ed').onclick=editMenu;
+ document.querySelectorAll('main>[data-v]').forEach(s=>s.hidden=!s.dataset.v.split(' ').includes(V));
+ $('h1').textContent=V==='comp'?'경쟁사 현황':V==='hist'?'확인 기록':list().name+' 순위'}
+function editMenu(){const row=x=>`<div class="lk"><input type="text" placeholder="메뉴 이름" value="${esc(x.t)}"><input type="text" placeholder="https://" value="${esc(x.u)}"><button class="x" aria-label="삭제">✕</button></div>`;
+ modal('SA 업무 페이지 메뉴 편집',`<div id="lks">${links().concat({t:'',u:''}).map(row).join('')}</div><button class="btn" id="la">+ 줄 추가</button> <button class="btn pri" id="lv">저장</button><p class="mut">메뉴 주소는 이 브라우저에만 저장됩니다.</p>`);
+ const w=()=>$('lks').querySelectorAll('.x').forEach(b=>b.onclick=()=>b.parentNode.remove());w();$('la').onclick=()=>{$('lks').insertAdjacentHTML('beforeend',row({t:'',u:''}));w()};
+ $('lv').onclick=()=>{const o=[...$('lks').children].map(r=>{const i=r.querySelectorAll('input');return{t:i[0].value.trim(),u:i[1].value.trim()}}).filter(x=>x.t||x.u);if(o.some(x=>!x.t||!/^https:\/\//.test(x.u)))return toast('이름과 https:// 주소를 모두 입력해 주세요');ls('yk-sa-links',o);nav();close();toast('메뉴 저장 완료')}}
+function compView(){const c=comp(recMap(A)),a=recMap(A),b=recMap(B),sm=new Set([...a].filter(([k,r])=>!r.fail&&b.has(k)&&!b.get(k).fail).map(x=>x[0])),x1=comp(a,sm),x0=comp(b,sm),q=norm($('cq').value);
+ const H=[['업체','t'],['5위 안 키워드','n'],['변동','d'],['1위 키워드','f'],['평균 순위','s'],['노출 키워드','k']];
+ let L=Object.entries(c).map(([t,v])=>({t,n:v.n,f:v.f,s:+(v.s/v.n).toFixed(1),d:sm.size?(x1[t]?x1[t].n:0)-(x0[t]?x0[t].n:0):null,k:[...a.values()].filter(r=>!r.fail&&r.top.slice(0,LIM).some(z=>!ykAd(z)&&nm(z)===t)).map(r=>r.k).join(', ')})).filter(o=>!q||norm(o.t+o.k).includes(q));
+ L.sort((x,y)=>{const p=x[CK],r=y[CK];if(p==null)return 1;if(r==null)return-1;return CD*(typeof p==='number'?p-r:p.localeCompare(r,'ko'))||y.n-x.n});
+ $('cth').innerHTML='<tr>'+H.map(h=>`<th class="${h[1]==='t'||h[1]==='k'?'l ':''}${CK===h[1]?'s':''}" data-k="${h[1]}">${h[0]}${CK===h[1]?(CD>0?' ↑':' ↓'):''}</th>`).join('')+'</tr>';$('cth').querySelectorAll('th').forEach(h=>h.onclick=()=>{const k=h.dataset.k;if(CK===k)CD=-CD;else{CK=k;CD=k==='n'||k==='f'?-1:1}compView()});
+ $('ctb').innerHTML=L.map(o=>`<tr data-n="${esc(o.t)}"><td class="l">${esc(o.t)}</td><td>${o.n}</td><td>${o.d==null?'':`<span class="pl ${o.d>0?'b':o.d<0?'r':'n'}">${o.d>0?'+':''}${o.d}</span>`}</td><td>${o.f}</td><td>${o.s}위</td><td class="l">${esc(o.k)}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">순위를 확인하면 표시됩니다.</td></tr>';
+ $('ctb').querySelectorAll('[data-n]').forEach(r=>r.onclick=()=>{RV=r.dataset.n;JF='전체';go(LID,'rank');document.querySelector('#tb').scrollIntoView({block:'center'})})}
+function histView(){$('hth').innerHTML='<tr>'+['확인 시각','목록','확인','노출','미노출','실패','5위 안 노출률'].map(x=>`<th>${x}</th>`).join('')+'</tr>';
+ $('htb').innerHTML=RUNS.slice().sort((a,b)=>b.at-a.at).slice(0,300).map(r=>{const v=[...recMap(r.id).values()],g=v.filter(x=>!x.fail),n=g.filter(inn).length,l=LISTS.find(x=>x.id===r.list);return`<tr data-r="${r.id}"><td>${dt(r.at,1)}</td><td>${l?esc(l.name):''}</td><td>${g.length} / ${r.n}</td><td>${n}</td><td>${g.filter(x=>st(x)==='미노출').length}</td><td>${v.length-g.length}</td><td>${g.length?Math.round(n/g.length*100)+'%':''}</td></tr>`}).join('')||'<tr><td colspan="7" class="mut">저장된 기록이 없습니다.</td></tr>';
+ $('htb').querySelectorAll('[data-r]').forEach(t=>t.onclick=()=>{const r=RUNS.find(x=>x.id===t.dataset.r);go(r.list,'rank');A=r.id;const o=runsOf(),i=o.findIndex(x=>x.id===A);B=o[i+1]?o[i+1].id:null;runSel();draw()})}
+$('cq').oninput=compView;
 /* ---- 목록 추가 ---- */
 
 async function parseList(f){if(/\.(csv|txt)$/i.test(f.name)){const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){t=new TextDecoder('euc-kr').decode(b)}return t.replace(/^﻿/,'').split(/\r?\n/).map(l=>[l.split(/[,\t]/)[0].replace(/^"|"$/g,'').trim()])}
@@ -167,13 +203,12 @@ async function parseList(f){if(/\.(csv|txt)$/i.test(f.name)){const b=await f.arr
 $('addL').onclick=()=>{modal('키워드 목록 추가',`<input type="text" id="ln" placeholder="목록 이름 (예: 형사 주요)" style="width:100%;margin-bottom:10px"><textarea id="lt" placeholder="키워드를 한 줄에 하나씩 붙여넣기"></textarea><div class="drop" id="dz" role="button" tabindex="0">엑셀·CSV 파일 선택<br><span class="mut">'키워드' 열이 있는 파일 · 최대 1,000개</span><input type="file" id="lf" accept=".xlsx,.csv,.txt" hidden></div><button class="btn pri" id="ls">저장</button>`);let L=[];
  const take=async f=>{if(!f)return;if(f.size>8e6)return toast('파일이 너무 큽니다. 필요한 키워드만 추린 파일을 올려 주세요');try{L=await parseList(f);$('lt').value=L.map(x=>x[0]).filter(x=>x&&!/^(keyword|키워드)$/i.test(x)).join('\n');if(!$('ln').value)$('ln').value=f.name.replace(/\.\w+$/,'')}catch(e){toast('읽기 실패: '+e.message)}};
  const z=$('dz');z.onclick=()=>$('lf').click();$('lf').onclick=e=>e.stopPropagation();$('lf').onchange=e=>take(e.target.files[0]);z.onkeydown=e=>{if(e.key==='Enter')$('lf').click()};z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');z.ondrop=e=>{e.preventDefault();z.classList.remove('over');take(e.dataTransfer.files[0])};
- $('ls').onclick=async()=>{const m=new Map(L.map(x=>[norm(x[0]),x])),s=new Set(),o=[];$('lt').value.split(/\r?\n/).forEach(k=>{k=k.trim();const n=norm(k);if(!n||s.has(n))return;s.add(n);o.push(m.get(n)||[k])});if(!o.length)return toast('키워드를 입력해 주세요');if(o.length>1000)return toast(`${o.length.toLocaleString()}개입니다. 1,000개 이하로 줄여 주세요`);if(busy())return toast('진행 중인 조회나 자동 반복을 먼저 멈춰 주세요');
-  const l=mk('l'+Date.now(),$('ln').value.trim()||'새 목록',o);await put('lists',l);LISTS.push(l);LID=l.id;pick();lists();close();toast(`${o.length}개 키워드 저장 완료`)}};
+ $('ls').onclick=async()=>{const m=new Map(L.map(x=>[norm(x[0]),x])),s=new Set(),o=[];$('lt').value.split(/\r?\n/).forEach(k=>{k=k.trim();const n=norm(k);if(!n||s.has(n))return;s.add(n);o.push(m.get(n)||[k])});if(!o.length)return toast('키워드를 입력해 주세요');if(o.length>1000)return toast(`${o.length.toLocaleString()}개입니다. 1,000개 이하로 줄여 주세요`);const l=mk('l'+Date.now(),$('ln').value.trim()||'새 목록',o);await put('lists',l);LISTS.push(l);go(l.id,'rank');close();toast(`${o.length}개 키워드 저장 완료`)}};
 /* ---- 백업·엑셀 ---- */
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())};
 const dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('bk').onclick=()=>dl(new Blob([JSON.stringify({v:1,lists:LISTS,runs:RUNS,recs:RECS})],{type:'application/json'}),`순위기록_백업_${stamp()}.json`);
-$('rsb').onclick=()=>$('rsf').click();$('rsf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(busy())return toast('진행 중인 조회를 먼저 끝내 주세요');try{const j=JSON.parse(await f.text());if(j.v!==1||!Array.isArray(j.recs))throw 0;const h=new Set(RUNS.map(r=>r.id)),R=j.runs.filter(r=>!h.has(r.id)),ids=new Set(R.map(r=>r.id)),t=DB.transaction(['lists','runs','recs'],'readwrite');j.lists.filter(l=>!LISTS.some(x=>x.id===l.id)).forEach(l=>t.objectStore('lists').put(l));R.forEach(r=>t.objectStore('runs').put(r));j.recs.filter(r=>ids.has(r.run)).forEach(r=>{const x={...r};delete x.id;t.objectStore('recs').put(x)});await new Promise((a,b)=>{t.oncomplete=a;t.onerror=b});await load();toast(`${R.length}개 회차 불러오기 완료`)}catch(x){toast('백업 파일을 읽지 못했습니다')}};
+$('bk').onclick=()=>dl(new Blob([JSON.stringify({v:1,links:links(),lists:LISTS,runs:RUNS,recs:RECS})],{type:'application/json'}),`순위기록_백업_${stamp()}.json`);
+$('rsb').onclick=()=>$('rsf').click();$('rsf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(on)return toast('지금 조회가 끝난 뒤 불러와 주세요');try{const j=JSON.parse(await f.text());if(j.v!==1||!Array.isArray(j.recs))throw 0;const h=new Set(RUNS.map(r=>r.id)),R=j.runs.filter(r=>!h.has(r.id)),ids=new Set(R.map(r=>r.id)),t=DB.transaction(['lists','runs','recs'],'readwrite');if(Array.isArray(j.links)&&j.links.length&&(j.set||!links().length))ls('yk-sa-links',j.links.map(x=>({t:String(x.t),u:String(x.u)})));j.lists.filter(l=>j.set||!LISTS.some(x=>x.id===l.id)).forEach(l=>t.objectStore('lists').put(l));R.forEach(r=>t.objectStore('runs').put(r));j.recs.filter(r=>ids.has(r.run)).forEach(r=>{const x={...r};delete x.id;t.objectStore('recs').put(x)});await new Promise((a,b)=>{t.oncomplete=a;t.onerror=b});await load();toast(j.set?'설정 불러오기 완료':`${R.length}개 회차 불러오기 완료`)}catch(x){toast('백업 파일을 읽지 못했습니다')}};
 $('xl').onclick=async()=>{if(!window.ExcelJS)return toast('인터넷 연결을 확인해 주세요');const wb=new ExcelJS.Workbook(),f={name:'맑은 고딕',size:10},bd={style:'thin',color:{argb:'FFD5DAE3'}},bx={top:bd,left:bd,bottom:bd,right:bd};
  const sheet=(n,t,H,W,D)=>{const s=wb.addWorksheet(n,{views:[{showGridLines:false,state:'frozen',ySplit:5}]});s.getColumn(1).width=2;s.getCell('B3').value=t;s.getCell('B3').font={...f,size:16,bold:true};[H,...D].forEach((r,i)=>{const R=s.getRow(5+i);r.forEach((v,j)=>{const c=R.getCell(j+2);c.value=v===''?null:v;c.font=i?f:{...f,bold:true,color:{argb:'FFFFFFFF'}};c.alignment={horizontal:'center',vertical:'middle'};c.border=bx;if(!i)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1F2A55'}};else if(typeof v==='number')c.numFmt='#,##0'})});s.getRow(5).height=27;W.forEach((w,i)=>s.getColumn(i+2).width=w);s.autoFilter={from:{row:5,column:2},to:{row:5+D.length,column:H.length+1}}};
  const T=r=>Array.from({length:15},(_,i)=>r&&r.top[i]?nm(r.top[i]):''),N=Array.from({length:15},(_,i)=>(i+1)+'위'),NW=Array(15).fill(20),a=RUNS.find(r=>r.id===A),b=RUNS.find(r=>r.id===B);
@@ -183,6 +218,6 @@ $('xl').onclick=async()=>{if(!window.ExcelJS)return toast('인터넷 연결을 �
 async function load(){[LISTS,RUNS,RECS]=await Promise.all(['lists','runs','recs'].map(all));IX=new Map();RECS.forEach(ixAdd);const od=LISTS.find(l=>l.id==='main');if(od){if(RUNS.some(r=>r.list==='main')){od.name='광고비 상위';await put('lists',od)}else{await rq(DB.transaction('lists','readwrite').objectStore('lists').delete('main'));LISTS=LISTS.filter(l=>l!==od)}}
  for(const l of [mk('main2','주요 키워드',MAIN)])if(!LISTS.some(x=>x.id===l.id)){await put('lists',l);LISTS.push(l)}
  const o={main2:0,brand:1};LISTS.sort((a,b)=>(o[a.id]??2)-(o[b.id]??2)||(a.id>b.id?1:-1));
- pick();lists()}
-(async()=>{try{DB=await open();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();await load();addEventListener('beforeunload',e=>{if(on||auto)e.preventDefault()})}catch(e){$('msg').textContent='저장소를 열지 못했습니다. 시크릿 창이 아닌 크롬에서 열어 주세요.'}})();
+ if(!LISTS.some(l=>l.id===LID))LID='main2';pick();lists();nav()}
+(async()=>{try{DB=await open();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();await load();if(BC)BC.onmessage=()=>{if(!on&&!auto)load()};const s=ls('yk-sa-auto');if(s&&s.l){$('iv').value=s.iv;$('gap').value=s.gap;autoOn(s.l,s.n)};addEventListener('beforeunload',e=>{if(on||auto)e.preventDefault()})}catch(e){$('msg').textContent='저장소를 열지 못했습니다. 시크릿 창이 아닌 크롬에서 열어 주세요.'}})();
 </script></body></html>
