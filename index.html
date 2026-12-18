@@ -57,7 +57,7 @@ svg text{font-size:10px;fill:#626A78}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);padding:8px}aside{position:static;height:auto}table{min-width:900px}.hero{padding:20px 16px 12px}.tabs{display:flex;overflow:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .note{margin:12px 4px 0;padding:9px 14px;border-radius:14px;background:#FFF8E1;color:#6B4A00}
-.ld{width:7px;height:7px;border-radius:50%;background:#2453E0;box-shadow:0 0 0 3px rgba(36,83,224,.18);flex:none}.mi.ad{color:#2453E0}.z0{color:#B3BAC6}.btn.lt{background:#EAF0FF;color:#2453E0;box-shadow:inset 0 0 0 1px #2453E0}.ck{display:flex;align-items:center;gap:8px;font-size:12px;margin:6px 0;cursor:pointer}.ck input{width:15px;height:15px;margin:0}.sinfo{background:#F5F7FB;border-radius:14px;padding:10px 12px;font-size:11px;line-height:1.7;margin:-2px 0 10px}
+.ld{width:7px;height:7px;border-radius:50%;background:#2453E0;box-shadow:0 0 0 3px rgba(36,83,224,.18);flex:none}.ld.bz{animation:bz 1.2s ease-in-out infinite}@keyframes bz{50%{box-shadow:0 0 0 6px rgba(36,83,224,.08)}}#fw iframe{position:absolute;left:0;bottom:0}#fw iframe.top{z-index:1}.mi.ad{color:#2453E0}.z0{color:#B3BAC6}.btn.lt{background:#EAF0FF;color:#2453E0;box-shadow:inset 0 0 0 1px #2453E0}.ck{display:flex;align-items:center;gap:8px;font-size:12px;margin:6px 0;cursor:pointer}.ck input{width:15px;height:15px;margin:0}.sinfo{background:#F5F7FB;border-radius:14px;padding:10px 12px;font-size:11px;line-height:1.7;margin:-2px 0 10px}
 </style></head><body><i class="orb bo a" aria-hidden="true"></i><i class="orb bo b" aria-hidden="true"></i><div class="app">
 <aside><div class="brand"><div>SA 통합 관리<span>YK 기획 퍼포먼스팀</span></div></div><nav id="nav" aria-label="SA 메뉴"></nav></aside>
 <main><div class="hero"><i class="orb o1" aria-hidden="true"></i><i class="orb o3" aria-hidden="true"></i><header class="hd"><div><div class="crumb" id="cr"></div><h1 id="h1"></h1><div class="sub" id="sub"></div></div><span class="sp"></span><div class="act"><span class="live off" id="nx">자동 반복 꺼짐</span><button class="btn pri" id="au">자동 반복 시작</button><button class="btn" id="go">지금 1회 확인</button><button class="btn" id="set"></button><button class="btn pri" id="vO" hidden>백업 불러오기</button><input type="file" id="vI" accept=".json" hidden></div></header>
@@ -66,7 +66,7 @@ svg text{font-size:10px;fill:#626A78}
 <div class="ban" id="bn" hidden><span id="bt"></span><span class="sp"></span><button class="btn" id="rt">실패 키워드 재시도</button></div>
 <section class="sheet" id="os"><div class="tabs" id="tabs" role="tablist"></div><div class="tool" id="tool"><label>확인 시각<select id="ra"></select></label><label id="rbl">비교<select id="rb"></select></label><span id="ux" class="act"></span><span id="jf" class="seg"></span><span class="sp"></span><button class="btn lt" id="spb">광고비 넣기</button><input type="text" id="q" placeholder="검색" aria-label="검색" style="width:150px"><button class="btn xl" id="xl">엑셀 다운로드</button></div><div class="tw" id="tw"></div></section>
 <section class="sheet" id="ms" hidden><div class="tabs" id="vT" role="tablist"></div><div class="note" id="vN" hidden></div><div class="tool" id="vTl"><label id="vAl">수집일<select id="vA"></select></label><label id="vBl">비교<select id="vB"></select></label><label id="vCl">카테고리<select id="vC"></select></label><span id="vU" class="act"></span><span id="vF" class="seg"></span><span class="sp"></span><input type="text" id="vQ" placeholder="검색" aria-label="검색" style="width:130px"><button class="btn xl" id="vX">엑셀 다운로드</button></div><div class="tw" id="vW"></div></section></main></div>
-<div id="fw"><div class="fh"><span>조회 화면 · <span id="vk"></span></span><button class="x" id="fx" aria-label="닫기">✕</button></div><iframe id="fr" title="네이버 모바일 광고 결과"></iframe></div>
+<div id="fw"><div class="fh"><span>조회 화면 · <span id="vk"></span></span><button class="x" id="fx" aria-label="닫기">✕</button></div></div>
 <div id="dw" hidden><div class="dim"></div><div class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dt" tabindex="-1"><div class="hero dh"><div class="dt"><div><div class="crumb">검색 키워드</div><div class="kb"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg><h2 id="dt"></h2></div></div><span class="sp"></span><span id="da" class="act"></span><button class="x" id="dx" aria-label="닫기">✕</button></div><div class="ds" id="ds"></div></div><div id="db"></div></div></div>
 <div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true"><div class="mh"><h2 id="mt"></h2><span class="sp"></span><button class="x" id="mx" aria-label="닫기">✕</button></div><div id="mb"></div></div></div><div id="toast" role="status"></div>
 <div hidden><select id="gap"><option value="4">4초</option><option value="5" selected>5초</option><option value="7">7초</option><option value="10">10초</option></select><select id="iv"><option value="10" selected>10분마다</option><option value="20">20분마다</option><option value="30">30분마다</option><option value="60">60분마다</option></select><button id="bk"></button><button id="rsb"></button><button id="addL"></button><button id="rd"></button><input type="file" id="rsf" accept=".json"></div>
@@ -95,48 +95,48 @@ const inn=r=>st(r)==='노출';const nm=t=>t.name||t.url||'(이름 없음)';
 let WK=null,wid=0;const WF={};try{WK=new Worker(URL.createObjectURL(new Blob(["const T={};onmessage=e=>{const[i,m]=e.data;if(m<0){clearTimeout(T[i]);delete T[i]}else T[i]=setTimeout(()=>{delete T[i];postMessage(i)},m)}"],{type:'text/javascript'})));WK.onmessage=e=>{const f=WF[e.data];delete WF[e.data];if(f)f()}}catch(e){WK=null}
 const later=(f,ms)=>{if(!WK)return setTimeout(f,ms);const i=++wid;WF[i]=f;WK.postMessage([i,ms]);return i},cancel=i=>{if(!i)return;if(!WK)return clearTimeout(i);delete WF[i];WK.postMessage([i,-1])};
 /* ---- 조회 ---- */
-let AUTO={},PEND=[],PAU=[],unlock=null,other=false,sch=0;const BC=window.BroadcastChannel?new BroadcastChannel('yk-sa'):null;
+let AUTO={},unlock=null,other=false,sch=0,tick=0;const BC=window.BroadcastChannel?new BroadcastChannel('yk-sa'):null;
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const keep=()=>ls('yk-sa-auto',Object.keys(AUTO).length?{a:AUTO,iv:$('iv').value,gap:$('gap').value}:0);
 const lock=()=>new Promise(a=>{if(!navigator.locks)return a(true);navigator.locks.request('yk-sa-auto',{ifAvailable:true},k=>{if(!k){a(false);return}return new Promise(r=>{unlock=r;a(true)})})});
-const isAuto=l=>AUTO[l]!=null,lname=l=>{const x=LISTS.find(z=>z.id===l);return x?x.name:''},cnt=l=>{const x=LISTS.find(z=>z.id===l);return x?x.kws.length:0};
-/* 목록마다 자동 반복을 따로 켜고 끔. 네이버 조회는 한 번에 하나씩만 하고, 키워드가 적은 목록 차례가 오면 큰 목록을 잠시 멈췄다가 이어서 확인 */
+const isAuto=l=>AUTO[l]!=null,lname=l=>{const x=LISTS.find(z=>z.id===l);return x?x.name:''};
+/* 목록마다 조회기를 따로 둠: 주요 키워드·자사명이 각자 자기 조회 창으로 동시에, 서로 기다리지 않고 확인 */
+const ENG={},E=l=>ENG[l]||(ENG[l]={l,Q:[],cur:null,run:null,on:false,win:false,tm:0,tot:0,done:0,t0:0,streak:0,fr:null,wr:null,u:0,msg:''});
+Object.defineProperties(window,{on:{get:()=>E(LID).on},run:{get:()=>E(LID).run},Q:{get:()=>E(LID).Q}});
+const anyOn=()=>Object.values(ENG).some(e=>e.on),busy=()=>Object.values(ENG).some(e=>e.on||e.Q.length)||Object.keys(AUTO).length>0;
+const say=(e,t)=>{e.msg=t;if(e.l===LID&&!MV)$('msg').textContent=t};
+function frame(e){if(!e.fr){const f=document.createElement('iframe');f.title='네이버 모바일 광고 결과 · '+lname(e.l);$('fw').appendChild(f);e.fr=f}return e.fr}
+function front(){Object.values(ENG).forEach(e=>{if(e.fr)e.fr.classList.toggle('top',e.l===LID)});$('vk').textContent=E(LID).cur||''}
 async function autoOn(l,n){if(isAuto(l))return;if(!Object.keys(AUTO).length&&!unlock){if(!await lock()){other=true;wait();return toast('다른 탭에서 이미 자동 반복 중입니다')}}other=false;AUTO[l]=n||Date.now();keep();autoUi();pump()}
-let tick=0,streak=0;const busy=()=>on||Q.length||PAU.length||PEND.length||Object.keys(AUTO).length;
-let Q=[],cur=null,run=null,on=false,win=false,tm,tot=0,done=0,t0=0;
 const url=k=>'https://m.ad.search.naver.com/search.naver?where=m_expd&query='+encodeURIComponent(k);
-async function rec(o){o.run=run.id;o.k=cur;o.at=Date.now();o.id=await put('recs',o);RECS.push(o);ixAdd(o);done++;cur=null;prog();draw()}
-function step(){cancel(tm);if(!on)return;if(!Q.length)return halt(true);cur=Q.shift();$('vk').textContent=cur;$('msg').textContent=lname(run.list)+' · '+cur+' 확인 중';
- if(win)window.open(url(cur),'ykrank');else $('fr').src=url(cur);
- tm=later(async()=>{streak++;await rec({fail:1,top:[],total:0});if(isAuto(run.list)&&streak>=5)return autoOff(run.list,'네이버 응답 없음 5회 연속 · '+lname(run.list)+' 자동 반복 중지');step()},15000)}
-addEventListener('message',async e=>{const m=e.data;if(!m||m.type!=='yk-rank'||!on||!cur||!/^https?:\/\/m\.ad\.search\.naver\.com$/.test(e.origin)||norm(m.keyword)!==norm(cur))return;cancel(tm);streak=0;
- await rec({top:(m.top||[]).slice(0,15).map(t=>({name:String(t.name||''),url:String(t.url||'')})),total:+m.total||0});if(!on)return;if(!Q.length)return halt(true);tm=later(step,+$('gap').value*1000)});
-async function begin(q,r,w,lid=LID){if(on)return toast(lname(run.list)+' 확인 중입니다. 끝난 뒤 다시 눌러 주세요');if(!q.length)return toast('확인할 키워드가 없습니다');
- if(!r){const p=RUNS.filter(x=>x.list===lid).sort((x,y)=>y.at-x.at)[0],fo=lid===LID&&(!A||!p||A===p.id);r={id:'r'+Date.now(),list:lid,at:Date.now(),n:q.length};await put('runs',r);RUNS.push(r);r.fo=fo;if(fo&&!A)A=r.id}
- run=r;Q=q.slice();win=!!w;on=true;tot=q.length;done=0;t0=Date.now();ui();runSel();draw();prog();step()}
-function resume(p){run=p.run;Q=p.Q;win=p.win;tot=p.tot;done=p.done;on=true;t0=Date.now()-done*(+$('gap').value+3)*1000;ui();runSel();draw();prog();step()}
-function park(){const r0=run;halt(false);PAU.push({run:r0,Q:Q.slice(),win,tot,done});Q=[]}
-function start(l){PEND=PEND.filter(x=>x!==l);const L=LISTS.find(x=>x.id===l);if(!L)return;if(isAuto(l)){AUTO[l]=Date.now()+$('iv').value*60000;streak=0;keep()}begin(L.kws.map(k=>k.k),null,false,l)}
-function pump(){cancel(sch);sch=0;const now=Date.now(),due=Object.keys(AUTO).filter(l=>AUTO[l]<=now&&!(on&&run&&run.list===l)&&!PAU.some(p=>p.run.list===l)&&LISTS.some(x=>x.id===l)),C=[...new Set(due.concat(PEND))].filter(l=>!(on&&run&&run.list===l)).sort((a,b)=>cnt(a)-cnt(b));
- if(on){const c=C[0];if(c&&run&&cnt(c)<Q.length&&!PAU.some(p=>p.run.list===c)){park();start(c)}}
- else if(C[0])start(C[0]);else{let i=-1;PAU.forEach((p,j)=>{if(!p.u)i=j});if(i>=0)resume(PAU.splice(i,1)[0])}
+async function rec(e,o){o.run=e.run.id;o.k=e.cur;o.at=Date.now();o.id=await put('recs',o);RECS.push(o);ixAdd(o);e.done++;e.cur=null;prog();draw()}
+function step(e){cancel(e.tm);if(!e.on)return;if(!e.Q.length)return halt(e,true);e.cur=e.Q.shift();if(e.l===LID)$('vk').textContent=e.cur;say(e,lname(e.l)+' · '+e.cur+' 확인 중');
+ if(e.win)e.wr=window.open(url(e.cur),'ykrank_'+e.l);else frame(e).src=url(e.cur);
+ e.tm=later(async()=>{e.streak++;await rec(e,{fail:1,top:[],total:0});if(isAuto(e.l)&&e.streak>=5)return autoOff(e.l,'네이버 응답 없음 5회 연속 · '+lname(e.l)+' 자동 반복 중지');step(e)},15000)}
+addEventListener('message',async ev=>{const m=ev.data;if(!m||m.type!=='yk-rank'||!/^https?:\/\/m\.ad\.search\.naver\.com$/.test(ev.origin))return;
+ const L=Object.values(ENG).filter(e=>e.on&&e.cur&&norm(m.keyword)===norm(e.cur)),e=L.find(x=>(x.fr&&ev.source===x.fr.contentWindow)||(x.wr&&ev.source===x.wr))||L[0];if(!e)return;cancel(e.tm);e.streak=0;
+ await rec(e,{top:(m.top||[]).slice(0,15).map(t=>({name:String(t.name||''),url:String(t.url||'')})),total:+m.total||0});if(!e.on)return;if(!e.Q.length)return halt(e,true);e.tm=later(()=>step(e),+$('gap').value*1000)});
+async function begin(q,r,w,lid=LID){const e=E(lid);if(e.on)return toast(lname(lid)+' 확인 중입니다. 끝난 뒤 다시 눌러 주세요');if(!q.length)return toast('확인할 키워드가 없습니다');
+ if(!r){const p=RUNS.filter(x=>x.list===lid).sort((x,y)=>y.at-x.at)[0],fo=lid===LID&&(!A||!p||A===p.id);r={id:'r'+Date.now()+lid.length,list:lid,at:Date.now(),n:q.length};await put('runs',r);RUNS.push(r);r.fo=fo;if(fo&&!A)A=r.id}
+ e.run=r;e.Q=q.slice();e.win=!!w;e.on=true;e.u=0;e.tot=q.length;e.done=0;e.t0=Date.now();e.streak=0;front();ui();runSel();draw();prog();step(e)}
+function resume(e){e.on=true;e.u=0;e.t0=Date.now()-e.done*(+$('gap').value+3)*1000;ui();runSel();draw();prog();step(e)}
+function start(l){if(isAuto(l))AUTO[l]=Date.now()+$('iv').value*60000,keep();const L=LISTS.find(x=>x.id===l);if(L)begin(L.kws.map(k=>k.k),null,false,l)}
+function pump(){cancel(sch);sch=0;const now=Date.now();Object.keys(AUTO).forEach(l=>{const e=E(l);if(AUTO[l]<=now&&!e.on&&LISTS.some(x=>x.id===l)){if(e.Q.length&&e.run)resume(e);else start(l)}});
  if(Object.keys(AUTO).length){const nx=Object.values(AUTO).filter(t=>t>Date.now());sch=later(pump,Math.min(30000,Math.max(1000,(nx.length?Math.min(...nx):Date.now()+30000)-Date.now()+200)))}ui();wait()}
-function ui(){const me=on&&run&&run.list===LID,pa=PAU.find(p=>p.run.list===LID),pe=PEND.includes(LID);$('go').disabled=me||pe;$('ps').disabled=!on;$('rt').disabled=on;$('go').textContent=me?'확인 중':pe?'확인 대기 중':pa?'이어서 확인':'지금 1회 확인'}
-function halt(end){on=false;cancel(tm);if(!end&&cur)Q.unshift(cur);cur=null;const r0=run;if(end)Q=[];ui();prog();const f=r0?[...recMap(r0.id).values()].filter(r=>r.fail).length:0;
- $('msg').textContent=(r0?lname(r0.list)+' · ':'')+(end?'확인 완료 · 기록 저장됨'+(f?` · 실패 ${f}개 (순위 표시 스크립트가 켜져 있는지 확인)`:''):'잠시 멈춤 · 여기까지 저장됨');if(r0&&r0.fo&&r0.list===LID&&recMap(r0.id).size){const o=runsOf(),i=o.findIndex(x=>x.id===r0.id);A=r0.id;B=o[i+1]?o[i+1].id:null;runSel()}draw();
- if(end&&r0&&isAuto(r0.list)){AUTO[r0.list]=Math.max(AUTO[r0.list],Date.now()+60000);keep()}if(BC)BC.postMessage(1);if(end)later(pump,300)}
-function wait(){cancel(tick);const a=isAuto(LID);$('nx').className='live'+(a?'':' off');
- if(!a){const o=Object.keys(AUTO).map(lname).filter(Boolean);$('nx').textContent=other?'다른 탭에서 자동 반복 중':o.length?o.join('·')+' 자동 반복 중':'자동 반복 꺼짐';return}
- const me=on&&run&&run.list===LID,s=Math.max(0,Math.round((AUTO[LID]-Date.now())/1000)),pa=PAU.some(p=>p.run.list===LID);
- $('nx').textContent=me?'지금 확인 중':pa?'잠시 멈춤 · '+(on&&run?lname(run.list)+' 먼저 확인':'곧 이어서 확인'):s<=0?(on&&run?lname(run.list)+' 끝나면 시작':'곧 시작'):'다음 확인 '+dt(AUTO[LID]).split(' ')[1]+' · '+Math.floor(s/60)+'분 '+String(s%60).padStart(2,'0')+'초 뒤';tick=later(wait,1000)}
-function autoUi(){const a=isAuto(LID),b=$('au');b.textContent=a?'자동 중지':'자동 반복 시작';b.className='btn '+(a?'stop':'pri');document.title=(Object.keys(AUTO).length?'자동 확인 중 · ':'')+'SA 통합 관리';if(LISTS.length)nav();ui();wait()}
-function autoOff(l,m){if(l==null)l=LID;delete AUTO[l];PEND=PEND.filter(x=>x!==l);PAU=PAU.filter(p=>p.run.list!==l);if(on&&run&&run.list===l){Q=[];halt(true)}keep();if(!Object.keys(AUTO).length&&unlock){unlock();unlock=null}autoUi();$('msg').textContent=m||lname(l)+' 자동 반복 중지 · 여기까지 저장됨';pump()}
-$('au').onclick=()=>{if(isAuto(LID))return autoOff(LID);PAU=PAU.filter(p=>!(p.u&&p.run.list===LID));PEND=PEND.filter(x=>x!==LID);autoOn(LID,0)};
-$('go').onclick=()=>{const p=PAU.find(x=>x.run.list===LID);if(p){delete p.u;if(!on){PAU.splice(PAU.indexOf(p),1);resume(p)}else toast(lname(run.list)+' 확인이 끝나면 이어서 확인합니다');return ui()}
- if(!on)return begin(list().kws.map(k=>k.k));if(!PEND.includes(LID))PEND.push(LID);toast(lname(run.list)+' 확인 중 · 끝나면 '+list().name+' 바로 시작');pump()};
-$('ps').onclick=()=>{if(!on)return;const l=run.list;if(isAuto(l))return autoOff(l);const r0=run;halt(false);PAU.push({run:r0,Q:Q.slice(),win,tot,done,u:1});Q=[];ui();later(pump,300)};
+function ui(){const e=E(LID);$('go').disabled=e.on;$('ps').disabled=!e.on;$('rt').disabled=e.on;$('go').textContent=e.on?'확인 중':e.Q.length&&e.run?'이어서 확인':'지금 1회 확인'}
+function halt(e,end){e.on=false;cancel(e.tm);if(!end&&e.cur)e.Q.unshift(e.cur);e.cur=null;const r0=e.run;if(end)e.Q=[];ui();prog();const f=r0?[...recMap(r0.id).values()].filter(r=>r.fail).length:0;
+ say(e,lname(e.l)+' · '+(end?'확인 완료 · 기록 저장됨'+(f?` · 실패 ${f}개 (순위 표시 스크립트가 켜져 있는지 확인)`:''):'일시정지 · 여기까지 저장됨'));if(r0&&r0.fo&&r0.list===LID&&recMap(r0.id).size){const o=runsOf(),i=o.findIndex(x=>x.id===r0.id);A=r0.id;B=o[i+1]?o[i+1].id:null;runSel()}draw();
+ if(end&&isAuto(e.l)){AUTO[e.l]=Math.max(AUTO[e.l],Date.now()+60000);keep()}if(BC)BC.postMessage(1);if(end)later(pump,300)}
+function wait(){cancel(tick);const a=isAuto(LID),e=E(LID);$('nx').className='live'+(a?'':' off');
+ if(!a){$('nx').textContent=other?'다른 탭에서 자동 반복 중':'자동 반복 꺼짐';return}const s=Math.max(0,Math.round((AUTO[LID]-Date.now())/1000));
+ $('nx').textContent=e.on?'자동 반복 · 지금 확인 중':s<=0?'자동 반복 · 곧 시작':'다음 확인 '+dt(AUTO[LID]).split(' ')[1]+' · '+Math.floor(s/60)+'분 '+String(s%60).padStart(2,'0')+'초 뒤';tick=later(wait,1000)}
+function autoUi(){const a=isAuto(LID),b=$('au');b.textContent=a?'자동 중지':'자동 반복 시작';b.className='btn '+(a?'stop':'pri');document.title=(Object.keys(AUTO).length?'자동 확인 중 · ':'')+'SA 통합 관리';if(LISTS.length)nav();if(!MV)$('msg').textContent=E(LID).msg||'';front();ui();prog();wait()}
+function autoOff(l,m){if(l==null)l=LID;const e=E(l);delete AUTO[l];if(e.on){e.Q=[];halt(e,true)}else e.Q=[];keep();if(!Object.keys(AUTO).length&&unlock){unlock();unlock=null}autoUi();say(e,m||lname(l)+' 자동 반복 중지 · 여기까지 저장됨');pump()}
+$('au').onclick=()=>{if(isAuto(LID))return autoOff(LID);autoOn(LID,0)};
+$('go').onclick=()=>{const e=E(LID);if(e.on)return;if(e.Q.length&&e.run)return resume(e);begin(list().kws.map(k=>k.k))};
+$('ps').onclick=()=>{const e=E(LID);if(!e.on)return;if(isAuto(LID))return autoOff(LID);halt(e,false)};
 $('rt').onclick=()=>{const r=RUNS.find(x=>x.id===A);if(!r)return toast('기록이 없습니다');begin([...recMap(A).values()].filter(x=>x.fail).map(x=>x.k),r,true,r.list)};
-function prog(){$('pg').hidden=!tot||!on;$('pb').style.width=(tot?done/tot*100:0)+'%';$('pt').textContent=tot?`${run?lname(run.list)+' ':''}${done} / ${tot}개`:'대기';const s=on&&done?(Date.now()-t0)/done*(tot-done)/1000:0;$('eta').textContent=s?'남은 시간 약 '+Math.ceil(s/60)+'분':''}
+function prog(){const e=E(LID),{tot,done,t0}=e;$('pg').hidden=!tot||!e.on;$('pb').style.width=(tot?done/tot*100:0)+'%';$('pt').textContent=tot?`${done} / ${tot}개`:'대기';const s=e.on&&done?(Date.now()-t0)/done*(tot-done)/1000:0;$('eta').textContent=s?'남은 시간 약 '+Math.ceil(s/60)+'분':''}
 
 /* ---- 화면 ---- */
 const IC={rank:'M4 20V10M10 20V4M16 20v-7M22 20H2',star:'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z',doc:'M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h5',ext:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',gear:'M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',edit:'M4 20h4L20 8l-4-4L4 16z',plus:'M12 5v14M5 12h14',won:'M4 6l3 12 3-9 2 0 3 9 3-12M3 11h18',pin:'M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.800 7 11 7 11zM12 7.500a2.500 2.500 0 100 5 2.500 2.500 0 000-5z'},ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
@@ -144,7 +144,7 @@ let T='top',UN='run',PG=0,CK='n',CD=-1,dr=0;const links=()=>(ls('yk-sa-links')||
 const sh=t=>{const n=nm(t),s=n.replace(/법무법인\s*/g,'').trim();return s||n};
 const draw=()=>{if(dr)return;dr=1;const f=()=>{if(dr){dr=0;render()}};document.hidden?setTimeout(f,50):requestAnimationFrame(f)};
 function go(l,t){MV=null;const c=l!==LID;LID=l;if(t)T=t;if(c)pick();else draw();nav();autoUi();scrollTo(0,0)}const lists=()=>{};
-function nav(){$('nav').innerHTML='<h3>순위 모니터링</h3>'+LISTS.map(l=>`<button class="mi${!MV&&l.id===LID?' on':''}" data-l="${esc(l.id)}">${ic(l.id==='brand'?'star':'rank')}<span>${esc(l.name)}</span>${isAuto(l.id)?'<i class="ld" title="자동 반복 중"></i>':''}<small>${l.kws.length}</small></button>`).join('')+`<button class="mi ad" id="nl">${ic('plus')}<span>키워드 목록 추가</span></button>`+Object.keys(MD).map(k=>`<button class="mi${MV===k?' on':''}" data-m="${k}">${ic(MD[k].i)}<span>${MD[k].n}</span><small>${DM?mAll(k).length:''}</small></button>`).join('')+'<h3>SA 업무 페이지</h3>'+links().map(x=>`<a class="mi" href="${esc(x.u)}" target="_blank" rel="noopener" title="새 탭으로 열기">${ic('doc')}<span>${esc(x.t)}</span>${ic('ext','x2')}</a>`).join('')+`<button class="mi" id="ed">${ic('edit')}<span>메뉴 편집</span></button>`;
+function nav(){$('nav').innerHTML='<h3>순위 모니터링</h3>'+LISTS.map(l=>`<button class="mi${!MV&&l.id===LID?' on':''}" data-l="${esc(l.id)}">${ic(l.id==='brand'?'star':'rank')}<span>${esc(l.name)}</span>${isAuto(l.id)||(ENG[l.id]&&ENG[l.id].on)?`<i class="ld${ENG[l.id]&&ENG[l.id].on?' bz':''}" title="${isAuto(l.id)?'자동 반복 중':'확인 중'}"></i>`:''}<small>${l.kws.length}</small></button>`).join('')+`<button class="mi ad" id="nl">${ic('plus')}<span>키워드 목록 추가</span></button>`+Object.keys(MD).map(k=>`<button class="mi${MV===k?' on':''}" data-m="${k}">${ic(MD[k].i)}<span>${MD[k].n}</span><small>${DM?mAll(k).length:''}</small></button>`).join('')+'<h3>SA 업무 페이지</h3>'+links().map(x=>`<a class="mi" href="${esc(x.u)}" target="_blank" rel="noopener" title="새 탭으로 열기">${ic('doc')}<span>${esc(x.t)}</span>${ic('ext','x2')}</a>`).join('')+`<button class="mi" id="ed">${ic('edit')}<span>메뉴 편집</span></button>`;
  $('nav').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>go(b.dataset.l));$('nav').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>mGo(b.dataset.m));$('ed').onclick=editMenu;$('nl').onclick=()=>$('addL').click()}
 function pick(){const d=doneRuns(),o=d.length?d:runsOf().filter(r=>!(on&&run&&r.id===run.id)||runsOf().length===1);A=o[0]?o[0].id:null;B=o[1]?o[1].id:null;RV='';JF='전체';PG=0;runSel();draw()}
 function runSel(){const o=runsOf(),op=(r,s)=>`<option value="${r.id}"${r.id===s?' selected':''}>${dt(r.at)}${on&&run&&r.id===run.id?' (확인 중)':''}</option>`;$('ra').innerHTML=o.map(r=>op(r,A)).join('')||'<option value="">기록 없음</option>';$('rb').innerHTML='<option value="">없음</option>'+o.filter(r=>r.id!==A).map(r=>op(r,B)).join('')}
