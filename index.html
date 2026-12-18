@@ -129,14 +129,19 @@ function halt(e,end){e.on=false;cancel(e.tm);if(!end&&e.cur)e.Q.unshift(e.cur);e
  if(end&&isAuto(e.l)){AUTO[e.l]=Math.max(AUTO[e.l],Date.now()+60000);keep()}if(BC)BC.postMessage(1);if(end)later(pump,300)}
 function wait(){cancel(tick);const a=isAuto(LID),e=E(LID);$('nx').className='live'+(a?'':' off');
  if(!a){$('nx').textContent=other?'다른 탭에서 자동 반복 중':'자동 반복 꺼짐';return}const s=Math.max(0,Math.round((AUTO[LID]-Date.now())/1000));
- $('nx').textContent=e.on?'자동 반복 · 지금 확인 중':s<=0?'자동 반복 · 곧 시작':'다음 확인 '+dt(AUTO[LID]).split(' ')[1]+' · '+Math.floor(s/60)+'분 '+String(s%60).padStart(2,'0')+'초 뒤';tick=later(wait,1000)}
+ $('nx').textContent=e.on?'자동 반복 · 지금 확인 중':s<=0?'자동 반복 · 곧 시작':'다음 확인 '+dt(AUTO[LID]).split(' ')[1]+' · '+Math.floor(s/60)+'분 '+String(s%60).padStart(2,'0')+'초 뒤';prog();tick=later(wait,1000)}
 function autoUi(){const a=isAuto(LID),b=$('au');b.textContent=a?'자동 중지':'자동 반복 시작';b.className='btn '+(a?'stop':'pri');document.title=(Object.keys(AUTO).length?'자동 확인 중 · ':'')+'SA 통합 관리';if(LISTS.length)nav();if(!MV)$('msg').textContent=E(LID).msg||'';front();ui();prog();wait()}
 function autoOff(l,m){if(l==null)l=LID;const e=E(l);delete AUTO[l];if(e.on){e.Q=[];halt(e,true)}else e.Q=[];keep();if(!Object.keys(AUTO).length&&unlock){unlock();unlock=null}autoUi();say(e,m||lname(l)+' 자동 반복 중지 · 여기까지 저장됨');pump()}
 $('au').onclick=()=>{if(isAuto(LID))return autoOff(LID);autoOn(LID,0)};
 $('go').onclick=()=>{const e=E(LID);if(e.on)return;if(e.Q.length&&e.run)return resume(e);begin(list().kws.map(k=>k.k))};
 $('ps').onclick=()=>{const e=E(LID);if(!e.on)return;if(isAuto(LID))return autoOff(LID);halt(e,false)};
 $('rt').onclick=()=>{const r=RUNS.find(x=>x.id===A);if(!r)return toast('기록이 없습니다');begin([...recMap(A).values()].filter(x=>x.fail).map(x=>x.k),r,true,r.list)};
-function prog(){const e=E(LID),{tot,done,t0}=e;$('pg').hidden=!tot||!e.on;$('pb').style.width=(tot?done/tot*100:0)+'%';$('pt').textContent=tot?`${done} / ${tot}개`:'대기';const s=e.on&&done?(Date.now()-t0)/done*(tot-done)/1000:0;$('eta').textContent=s?'남은 시간 약 '+Math.ceil(s/60)+'분':''}
+function prog(){const e=E(LID),{tot,done,t0}=e,pb=$('pb'),iv=$('iv').value*60000;if(MV){$('pg').hidden=true;return}$('pg').hidden=false;$('ps').hidden=!e.on;pb.style.opacity=1;
+ if(e.on){pb.style.width=(tot?done/tot*100:0)+'%';$('pt').textContent=`${done} / ${tot}개`;const s=done?(Date.now()-t0)/done*(tot-done)/1000:0;$('eta').textContent=s?'남은 시간 약 '+Math.ceil(s/60)+'분':'';return}
+ const r=runsOf()[0],n=r?recMap(r.id).size:0;
+ if(isAuto(LID)){const nx=AUTO[LID],s=Math.max(0,Math.round((nx-Date.now())/1000));pb.style.width=Math.min(100,Math.max(0,100-s*1000/iv*100))+'%';pb.style.opacity=.45;$('pt').textContent='다음 확인 '+dt(nx).split(' ')[1];$('eta').textContent=s?Math.floor(s/60)+'분 '+String(s%60).padStart(2,'0')+'초 뒤':'곧 시작';return}
+ if(e.Q.length&&e.run){pb.style.width=(tot?done/tot*100:0)+'%';$('pt').textContent=`일시정지 · ${done} / ${tot}개`;$('eta').textContent='[이어서 확인]을 누르면 계속';return}
+ pb.style.width=r?Math.min(100,n/r.n*100)+'%':'0';pb.style.opacity=.45;$('pt').textContent=r?'마지막 확인 '+dt(r.at):'확인 기록 없음';$('eta').textContent=r?`${n} / ${r.n}개 확인`:'[지금 1회 확인]을 누르면 시작'}
 
 /* ---- 화면 ---- */
 const IC={rank:'M4 20V10M10 20V4M16 20v-7M22 20H2',star:'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z',doc:'M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h5',ext:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',gear:'M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',edit:'M4 20h4L20 8l-4-4L4 16z',plus:'M12 5v14M5 12h14',won:'M4 6l3 12 3-9 2 0 3 9 3-12M3 11h18',pin:'M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.800 7 11 7 11zM12 7.500a2.500 2.500 0 100 5 2.500 2.500 0 000-5z'},ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
