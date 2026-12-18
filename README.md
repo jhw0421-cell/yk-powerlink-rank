@@ -6,3 +6,5 @@
 Tampermonkey가 설치된 크롬에서 아래 주소를 열고 **설치**를 누르면 됩니다. 이후 새 버전은 자동으로 받아옵니다.
 
 https://raw.githubusercontent.com/jhw0421-cell/yk-powerlink-rank/main/yk-powerlink-rank.user.js
+
+성인 키워드 메뉴 추가(2026-12-18)
