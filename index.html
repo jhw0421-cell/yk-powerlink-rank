@@ -117,17 +117,19 @@ const ENG={},E=l=>ENG[l]||(ENG[l]={l,Q:[],cur:null,run:null,on:false,win:false,t
 Object.defineProperties(window,{on:{get:()=>E(LID).on},run:{get:()=>E(LID).run},Q:{get:()=>E(LID).Q}});
 const anyOn=()=>Object.values(ENG).some(e=>e.on),busy=()=>Object.values(ENG).some(e=>e.on||e.Q.length)||Object.keys(AUTO).length>0;
 const say=(e,t)=>{e.msg=t;if(e.l===LID&&!MV)$('msg').textContent=t};
-function frame(e){if(!e.fr){const f=document.createElement('iframe');f.title='네이버 모바일 광고 결과 · '+lname(e.l);$('fw').appendChild(f);e.fr=f}return e.fr}
+/* 시크릿 조회: 네이버 로그인·검색 기록(쿠키) 없이 불러옴. 한 번도 응답이 없으면 일반 조회로 전환 */
+let SEC='credentialless' in HTMLIFrameElement.prototype,secOk=false;
+function frame(e){if(e.fr&&!!e.fr.credentialless!==SEC){e.fr.remove();e.fr=null}if(!e.fr){const f=document.createElement('iframe');if(SEC)f.credentialless=true;f.title='네이버 모바일 광고 결과 · '+lname(e.l);$('fw').appendChild(f);e.fr=f}return e.fr}
 function front(){Object.values(ENG).forEach(e=>{if(e.fr)e.fr.classList.toggle('top',e.l===LID)});$('vk').textContent=E(LID).cur||''}
 async function autoOn(l,n){if(isAuto(l))return;if(!Object.keys(AUTO).length&&!unlock){if(!await lock()){other=true;wait();return toast('다른 탭에서 이미 자동 반복 중입니다')}}other=false;AUTO[l]=n||Date.now();keep();autoUi();pump()}
 const url=k=>'https://m.ad.search.naver.com/search.naver?where=m_expd&query='+encodeURIComponent(k);
 async function rec(e,o){o.run=e.run.id;o.k=e.cur;o.at=Date.now();o.id=await put('recs',o);RECS.push(o);ixAdd(o);e.done++;e.cur=null;if(e.l===LID&&!UP&&(!A||!recMap(A).size)){A=e.run.id;runSel()}prog();draw()}
 function step(e){cancel(e.tm);if(!e.on)return;if(!e.Q.length)return halt(e,true);e.cur=e.Q.shift();if(e.l===LID)$('vk').textContent=e.cur;say(e,lname(e.l)+' · '+e.cur+' 확인 중');
  if(e.win)e.wr=window.open(url(e.cur),'ykrank_'+e.l);else frame(e).src=url(e.cur);
- e.tm=later(async()=>{e.streak++;await rec(e,{fail:1,top:[],total:0});if(isAuto(e.l)&&e.streak>=5)return autoOff(e.l,'네이버 응답 없음 5회 연속 · '+lname(e.l)+' 자동 반복 중지');step(e)},15000)}
+ e.tm=later(async()=>{if(SEC&&!secOk&&!e.win){SEC=false;Object.values(ENG).forEach(x=>{if(x!==e&&x.on&&x.cur){x.Q.unshift(x.cur);x.cur=null;step(x)}});e.Q.unshift(e.cur);e.cur=null;front();toast('시크릿 조회 응답이 없어 일반 조회로 전환했습니다');draw();return step(e)}e.streak++;await rec(e,{fail:1,top:[],total:0});if(isAuto(e.l)&&e.streak>=5)return autoOff(e.l,'네이버 응답 없음 5회 연속 · '+lname(e.l)+' 자동 반복 중지');step(e)},15000)}
 addEventListener('message',async ev=>{const m=ev.data;if(!m||m.type!=='yk-rank'||!/^https?:\/\/m\.ad\.search\.naver\.com$/.test(ev.origin))return;
- const L=Object.values(ENG).filter(e=>e.on&&e.cur&&norm(m.keyword)===norm(e.cur)),e=L.find(x=>(x.fr&&ev.source===x.fr.contentWindow)||(x.wr&&ev.source===x.wr))||L[0];if(!e)return;cancel(e.tm);e.streak=0;
- await rec(e,{top:(m.top||[]).slice(0,15).map(t=>({name:String(t.name||''),url:String(t.url||'')})),total:+m.total||0});if(!e.on)return;if(!e.Q.length)return halt(e,true);e.tm=later(()=>step(e),+$('gap').value*1000)});
+ const L=Object.values(ENG).filter(e=>e.on&&e.cur&&norm(m.keyword)===norm(e.cur)),e=L.find(x=>(x.fr&&ev.source===x.fr.contentWindow)||(x.wr&&ev.source===x.wr))||L[0];if(!e)return;cancel(e.tm);e.streak=0;const sec=!e.win&&!!(e.fr&&e.fr.credentialless);if(sec)secOk=true;
+ await rec(e,{sec:sec?1:0,top:(m.top||[]).slice(0,15).map(t=>({name:String(t.name||''),url:String(t.url||'')})),total:+m.total||0});if(!e.on)return;if(!e.Q.length)return halt(e,true);e.tm=later(()=>step(e),+$('gap').value*1000)});
 async function begin(q,r,w,lid=LID){const e=E(lid);if(e.on)return toast(lname(lid)+' 확인 중입니다. 끝난 뒤 다시 눌러 주세요');if(!q.length)return toast('확인할 키워드가 없습니다');
  if(!r){const p=RUNS.filter(x=>x.list===lid).sort((x,y)=>y.at-x.at)[0],fo=lid===LID&&(!A||!p||A===p.id);r={id:'r'+Date.now()+lid.length,list:lid,at:Date.now(),n:q.length};await put('runs',r);RUNS.push(r);r.fo=fo;if(fo&&!A)A=r.id}
  e.run=r;e.Q=q.slice();e.win=!!w;e.on=true;e.u=0;e.tot=q.length;e.done=0;e.t0=Date.now();e.streak=0;front();ui();runSel();draw();prog();step(e)}
@@ -179,7 +181,7 @@ const spark=(V,w=110,h=40)=>{if(V.length<2)return'';const mn=Math.min(...V),mx=M
 const doneRuns=()=>runsOf().filter(r=>!(on&&run&&r.id===run.id)&&recMap(r.id).size>=r.n*.9);
 const bad=(d,u)=>d==null?'':`<span class="pl ${d>0?'b':d<0?'r':'n'}">${d>0?'+':''}${d}${u||''}</span>`;
 function render(){$('os').hidden=!!MV;$('ms').hidden=!MV;['au','go','set'].forEach(i=>$(i).hidden=!!MV);$('vO').hidden=!MV;if(MV){$('bn').hidden=true;return renderM()}if(!DB||!LISTS.length)return;const L=rows(),l=list(),ck=L.filter(ok),bo=ck.filter(o=>o.p&&!o.p.fail),ar=RUNS.find(r=>r.id===A),br=RUNS.find(r=>r.id===B);
- $('cr').textContent='순위 모니터링 › '+l.name;$('h1').textContent=l.name+' 순위';$('sub').textContent=ar?`${dt(ar.at)} 확인 · 네이버 모바일 파워링크 · 키워드 ${l.kws.length}개`:`네이버 모바일 파워링크 · 키워드 ${l.kws.length}개`;if(l.sp)$('sub').textContent+=` · 광고비 기준 ${l.sp.lb||dt(l.sp.at)}`;
+ $('cr').textContent='순위 모니터링 › '+l.name;$('h1').textContent=l.name+' 순위';$('sub').textContent=ar?`${dt(ar.at)} 확인 · 네이버 모바일 파워링크 · 키워드 ${l.kws.length}개`:`네이버 모바일 파워링크 · 키워드 ${l.kws.length}개`;if(ar){const R=[...recMap(A).values()].filter(x=>!x.fail);if(R.length)$('sub').textContent+=R.every(x=>x.sec)?' · 시크릿 조회':R.some(x=>x.sec)?' · 시크릿·일반 혼합':' · 일반 조회'}if(l.sp)$('sub').textContent+=` · 광고비 기준 ${l.sp.lb||dt(l.sp.at)}`;
  const fl=L.filter(o=>o.r&&o.r.fail).length;$('bn').hidden=!fl||on;$('bt').textContent=`순위를 가져오지 못한 키워드 ${fl}개 · 'YK 순위 표시' 스크립트가 켜져 있는지 확인`;
  const S=doneRuns().slice(0,20).reverse().map(r=>[...recMap(r.id).values()].filter(x=>!x.fail)),n5=ck.filter(o=>inn(o.r)).length,n1=ck.filter(o=>o.y===1).length,d5=bo.length?bo.filter(o=>inn(o.r)).length-bo.filter(o=>inn(o.p)).length:null,d1=bo.length?bo.filter(o=>o.y===1).length-bo.filter(o=>o.py===1).length:null,up=L.filter(JL[4][1]).length,dn=L.filter(JL[5][1]).length,c=Object.entries(comp(recMap(A))).sort((a,b)=>b[1].n-a[1].n||b[1].f-a[1].f)[0],cmp=br?dt(br.at).split(' ')[1]+' 대비 ':'비교 기록 없음';
  const K=(j,t,v,s,e,sv='')=>`<button class="k${T!=='comp'&&T!=='runs'&&JF===j?' on':''}" data-j="${j}"><span>${t}</span><b>${v}${s?`<small>${s}</small>`:''}</b><em>${e}</em>${sv}</button>`;
