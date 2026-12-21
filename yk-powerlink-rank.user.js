@@ -1,10 +1,11 @@
 // ==UserScript==
 // @name         네이버 모바일 파워링크 YK 순위 표시
 // @namespace    yk-powerlink-monitor
-// @version      1.9
-// @description  네이버 모바일 광고 검색 결과에서 YK 광고 순위·랜딩 URL과 1~15위 광고주를 찾아 표시하고 모니터링 화면으로 보냅니다.
+// @version      2.0
+// @description  네이버 모바일 광고 검색 결과(더보기)와 메인 검색 화면의 파워링크에서 YK 광고 순위·랜딩 URL과 1~15위 광고주를 찾아 표시하고 모니터링 화면으로 보냅니다.
 // @match        https://m.ad.search.naver.com/search.naver*
 // @match        http://m.ad.search.naver.com/search.naver*
+// @match        https://m.search.naver.com/search.naver*
 // @run-at       document-idle
 // @grant        none
 // @updateURL    https://raw.githubusercontent.com/jhw0421-cell/yk-powerlink-rank/main/yk-powerlink-rank.user.js
@@ -25,6 +26,12 @@
   // 광고 문구에서 표시 URL(랜딩 도메인) 뽑기. 예: yklawfirm-assault.co.kr
   var URL_PATTERN = /[0-9A-Za-z가-힣-]+(?:\.[0-9A-Za-z가-힣-]+)*\.(?:co\.kr|or\.kr|kr|com|net|org|co)(?![0-9A-Za-z])/i;
 
+  // 메인 검색 화면(m.search)은 모니터링 페이지가 ykmode=pl 로 열었을 때만 동작
+  // (플레이스·파워컨텐츠 스크립트가 쓰는 ykmode=hop / pc 화면이나 평소 검색에는 손대지 않음)
+  var IS_MAIN = location.hostname === 'm.search.naver.com';
+  if (IS_MAIN && !/[?&]ykmode=pl(&|$)/.test(location.search) && location.hash !== '#ykpl') return;
+  var AD_LINK = 'a[href*="adcr.naver.com"], a[href*="ader.naver.com"]';
+
   function getKeyword() {
     try {
       return new URLSearchParams(location.search).get('query') || '';
@@ -43,6 +50,25 @@
       if (items.length > best.length) best = items;
     });
     return best;
+  }
+
+  // 메인 검색 화면의 파워링크 광고 찾기
+  // 광고 링크(adcr.naver.com)가 들어 있는 칸이 2개 이상 나란히 있고, 그 칸 대부분에 표시 주소(예: yk성범죄변호사.com)가 있는 목록 = 파워링크
+  // 그런 목록이 겹쳐 있으면 가장 안쪽 목록, 여러 개면 화면에서 가장 위에 있는 목록
+  function findMainAdItems() {
+    var cands = [];
+    document.querySelectorAll('ul, ol, div, section').forEach(function (el) {
+      var kids = Array.prototype.filter.call(el.children, function (c) {
+        return c.querySelector(AD_LINK) && (c.innerText || '').trim().length > 10;
+      });
+      if (kids.length < 2) return;
+      var withUrl = kids.filter(function (c) { return URL_PATTERN.test(c.innerText || ''); }).length;
+      if (withUrl >= Math.ceil(kids.length * 0.6)) cands.push({ el: el, kids: kids });
+    });
+    var inner = cands.filter(function (c) {
+      return !cands.some(function (o) { return o !== c && c.el.contains(o.el); });
+    });
+    return inner.length ? inner[0].kids : [];
   }
 
   function getLandingUrl(li) {
@@ -84,13 +110,13 @@
     try { if (window.opener) window.opener.postMessage(msg, '*'); } catch (e) {}
   }
 
-  function run(isRetry) {
+  function run(tries) {
     var keyword = getKeyword();
-    var items = findAdItems();
+    var items = IS_MAIN ? findMainAdItems() : findAdItems();
 
-    // 화면이 아직 덜 그려졌으면 한 번 더 기다린다
-    if (items.length === 0 && !isRetry) {
-      setTimeout(function () { run(true); }, 2000);
+    // 화면이 아직 덜 그려졌으면 기다렸다가 다시 (더보기 1번, 메인 검색 2번)
+    if (items.length === 0 && tries < (IS_MAIN ? 2 : 1)) {
+      setTimeout(function () { run(tries + 1); }, 2000);
       return;
     }
 
@@ -114,20 +140,20 @@
 
     if (ranks.length > 0) {
       var rankText = ranks.join(', ') + '위';
-      showBanner('YK ' + rankText + ' (전체 광고 ' + items.length + '개)', '#e74c3c');
+      showBanner((IS_MAIN ? '[메인] ' : '') + 'YK ' + rankText + ' (광고 ' + items.length + '개)', '#e74c3c');
       document.title = '[YK ' + rankText + '] ' + keyword;
       var first = items[ranks[0] - 1];
       if (first && window.parent === window) first.scrollIntoView({ block: 'center' });
     } else if (items.length > 0) {
-      showBanner('YK 광고 없음 (전체 광고 ' + items.length + '개)', '#7f8c8d');
+      showBanner((IS_MAIN ? '[메인] ' : '') + 'YK 광고 없음 (광고 ' + items.length + '개)', '#7f8c8d');
       document.title = '[YK 없음] ' + keyword;
     } else {
-      showBanner('광고 결과 없음', '#7f8c8d');
+      showBanner((IS_MAIN ? '[메인] ' : '') + '광고 결과 없음', '#7f8c8d');
       document.title = '[광고 없음] ' + keyword;
     }
 
-    sendResult({ type: 'yk-rank', version: '1.9', keyword: keyword, ranks: ranks, ads: ads, top: top, total: items.length });
+    sendResult({ type: 'yk-rank', version: '2.0', src: IS_MAIN ? 'main' : 'more', keyword: keyword, ranks: ranks, ads: ads, top: top, total: items.length });
   }
 
-  setTimeout(function () { run(false); }, 800);
+  setTimeout(function () { run(0); }, IS_MAIN ? 1200 : 800);
 })();
