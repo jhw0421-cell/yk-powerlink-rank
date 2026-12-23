@@ -8,3 +8,6 @@ Tampermonkey가 설치된 크롬에서 아래 주소를 열고 **설치**를 누
 https://raw.githubusercontent.com/jhw0421-cell/yk-powerlink-rank/main/yk-powerlink-rank.user.js
 
 성인 키워드 메뉴 추가(2026-12-18)
+
+## 온라인 공유 (2026-12-23)
+순위를 확인하는 컴퓨터 1대에서 [설정] → [온라인 공유]를 연결하면 순위 기록이 `data` 브랜치에 저장되고, 다른 기기에서는 페이지만 열어도 같은 기록이 보입니다. 광고비·입찰가·계정 정보는 올리지 않습니다.
